@@ -1,0 +1,15 @@
+name: DevSecOps release gates
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  policy-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run policy unit tests
+        run: python3 -m unittest discover -v
+      - name: Validate deployment policy
+        run: python3 gate.py deployment.json
+      - name: Check Python syntax
+        run: python3 -m py_compile app.py gate.py test_gate.py
